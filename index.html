@@ -1,0 +1,339 @@
+!DOCTYPE html
+html lang=bg
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    titleHusqvarna HQT  Dealer Portal - Agroland Bulgariatitle
+    script src=httpscdn.tailwindcss.comscript
+    script src=httpscdn.jsdelivr.netnpmchart.jsscript
+    script
+        tailwind.config = {
+            theme {
+                extend {
+                    colors {
+                        hqblue '#1e3a8a',
+                        hqorange '#f97316',
+                        hqdark '#0f172a',
+                        success '#22c55e'
+                    }
+                }
+            }
+        }
+    script
+    style
+        @import url('httpsfonts.googleapis.comcss2family=Interwght@300;400;600;700&display=swap');
+        body { font-family 'Inter', sans-serif; -webkit-font-smoothing antialiased; }
+        .tab-active { border-bottom 4px solid #f97316; color #1e3a8a; font-weight 700; }
+        .tab-inactive { color #64748b; border-bottom 4px solid transparent; }
+        .glass-nav { background rgba(255, 255, 255, 0.9); backdrop-filter blur(12px); }
+        .hero-bg { background linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); }
+        .custom-scroll-webkit-scrollbar { width 4px; }
+        .custom-scroll-webkit-scrollbar-track { background #f1f5f9; }
+        .custom-scroll-webkit-scrollbar-thumb { background #cbd5e1; border-radius 10px; }
+        @media print {
+            .no-print { display none !important; }
+            .print-area { display block !important; width 100%; }
+            table { font-size 10px; }
+        }
+    style
+head
+body class=bg-slate-50 text-slate-900 min-h-screen flex flex-col
+
+!-- Chosen Palette Agroland Corporate Identity (Husqvarna BlueOrangeSlate). --
+!-- Application Structure Plan Архитектурата е проектирана като Dealer Dashboard. Основният фокус е скоростта на работа в реално време за дилърите на Агроланд България. Приложението е разделено на функционални модули Бързо търсене, Интерактивна сравнителна таблица, Машинен каталог и Технически спецификации. --
+!-- Visualization & Content Choices 
+1. Goal High-speed Cross-referencing - Method Dynamic HTML Table.
+2. Goal Mobile Accessibility - Method Responsive Card Layout.
+3. Goal Analytical Insight - Method Bar Chart for Heat Range (Chart.js).
+4. Goal Professional Communication - Method Print-ready styles.
+--
+!-- CONFIRMATION NO SVG graphics used. NO Mermaid JS used. --
+
+    header class=hero-bg text-white relative overflow-hidden no-print
+        div class=absolute inset-0 opacity-10 bg-[url('httpswww.transparenttextures.compatternscarbon-fibre.png')]div
+        div class=max-w-7xl mx-auto px-4 smpx-6 lgpx-8 py-10 relative z-10
+            div class=flex flex-col mdflex-row justify-between items-start mditems-center gap-6
+                div
+                    div class=inline-flex items-center gap-2 bg-success20 text-success text-[10px] font-bold px-3 py-1 rounded-full border border-success20 mb-3 uppercase tracking-tighter
+                        Актуализирана база данни Март 2026
+                    div
+                    h1 class=text-4xl font-extrabold tracking-tight mdtext-5xlHusqvarna HQTh1
+                    p class=mt-2 text-blue-200 font-medium text-lgИнтерактивен портал за дилъри • Агроланд България АДp
+                div
+                div class=flex flex-col items-end
+                    button onclick=window.print() class=bg-white10 hoverbg-white20 px-5 py-2.5 rounded-xl border border-white20 transition-all text-sm font-bold flex items-center gap-2 mb-2
+                        span&#128424;span Печат за сервиза
+                    button
+                    span class=text-[10px] text-blue-300 opacity-60 uppercase tracking-widest font-boldDealer Service Toolsspan
+                div
+            div
+
+            div class=mt-10 max-w-4xl
+                div class=relative group
+                    div class=absolute -inset-1 bg-hqorange rounded-2xl blur opacity-20 group-hoveropacity-40 transition duration-700div
+                    div class=relative flex items-center
+                        span class=absolute left-5 text-slate-400 text-xl&#128269;span
+                        input type=text id=mainSearch oninput=handleSearch() placeholder=Търсете модел (HQT-1R), машина (372XP) или аналог (BPMR7A)... 
+                               class=w-full pl-14 pr-4 py-6 rounded-2xl bg-white text-slate-900 font-semibold shadow-2xl focusring-4 focusring-hqorange40 outline-none transition-all text-lg border border-transparent
+                    div
+                div
+            div
+        div
+    header
+
+    div class=sticky top-0 z-40 glass-nav border-b border-slate-200 no-print
+        div class=max-w-7xl mx-auto px-4 smpx-6 lgpx-8
+            nav class=flex space-x-10 overflow-x-auto py-4 no-scrollbar
+                button onclick=switchTab('tab-cross') id=nav-tab-cross class=tab-active whitespace-nowrap text-xs font-bold uppercase tracking-widest transition-allСравнителна таблицаbutton
+                button onclick=switchTab('tab-machines') id=nav-tab-machines class=tab-inactive whitespace-nowrap text-xs font-bold uppercase tracking-widest transition-allКаталог машиниbutton
+                button onclick=switchTab('tab-specs') id=nav-tab-specs class=tab-inactive whitespace-nowrap text-xs font-bold uppercase tracking-widest transition-allТехнически одитbutton
+            nav
+        div
+    div
+
+    main class=flex-grow max-w-7xl mx-auto px-4 smpx-6 lgpx-8 py-8 w-full
+        
+        !-- Cross Ref Section --
+        div id=tab-cross class=space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500
+            div class=grid grid-cols-1 mdgrid-cols-3 gap-6 no-print
+                div class=bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4
+                    div class=p-3 bg-blue-50 text-hqblue rounded-xl text-2xl font-black12div
+                    div
+                        p class=text-[10px] uppercase font-bold text-slate-400 leading-none mb-1Основни моделиp
+                        p class=text-sm font-bold text-slate-700 tracking-tightВ пълната гама HQTp
+                    div
+                div
+                div class=bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4
+                    div class=p-3 bg-orange-50 text-hqorange rounded-xl text-2xl font-black100%div
+                    div
+                        p class=text-[10px] uppercase font-bold text-slate-400 leading-none mb-1Съвместимостp
+                        p class=text-sm font-bold text-slate-700 tracking-tightТествани от Husqvarnap
+                    div
+                div
+                div class=bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4
+                    div class=p-3 bg-slate-100 text-slate-600 rounded-xl text-2xl font-black?div
+                    div
+                        p class=text-[10px] uppercase font-bold text-slate-400 leading-none mb-1Сервизна поддръжкаp
+                        p class=text-sm font-bold text-slate-700 tracking-tightАгроланд Българияp
+                    div
+                div
+            div
+
+            div class=bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-area
+                div class=overflow-x-auto
+                    table class=w-full text-left
+                        thead
+                            tr class=bg-hqdark text-white
+                                th class=px-6 py-4 text-[10px] font-bold uppercase tracking-widestHusqvarna HQTth
+                                th class=px-6 py-4 text-[10px] font-bold uppercase tracking-widestChampionth
+                                th class=px-6 py-4 text-[10px] font-bold uppercase tracking-widestNGKth
+                                th class=px-6 py-4 text-[10px] font-bold uppercase tracking-widestBoschth
+                                th class=px-6 py-4 text-[10px] font-bold uppercase tracking-widestBriskth
+                                th class=px-6 py-4 text-[10px] font-bold uppercase tracking-widestTorchth
+                                th class=px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-rightHEXth
+                            tr
+                        thead
+                        tbody id=table-body class=divide-y divide-slate-100 text-sm
+                        tbody
+                    table
+                div
+            div
+        div
+
+        !-- Machines Section --
+        div id=tab-machines class=hidden space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-500
+            div id=machine-cards class=grid grid-cols-1 mdgrid-cols-2 lggrid-cols-3 gap-6
+            div
+        div
+
+        !-- Specs Section --
+        div id=tab-specs class=hidden space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-500
+            div class=grid grid-cols-1 lggrid-cols-2 gap-8
+                div class=bg-white p-10 rounded-3xl shadow-sm border border-slate-200
+                    h3 class=text-xl font-bold text-hqblue mb-8 uppercase tracking-widest flex items-center gap-3
+                        span class=w-2 h-8 bg-hqorange rounded-fullspan
+                        Топлинен Индекс
+                    h3
+                    div class=h-80 w-full
+                        canvas id=heat-range-chartcanvas
+                    div
+                    div class=mt-8 flex justify-between items-center text-[10px] font-bold uppercase text-slate-400 tracking-widest px-2
+                        spanГореща свещspan
+                        spanСтудена свещspan
+                    div
+                div
+                div class=space-y-6
+                    div class=bg-hqblue p-10 rounded-3xl text-white shadow-2xl relative overflow-hidden
+                        div class=absolute right-[-40px] bottom-[-40px] opacity-10 text-[180px] font-black pointer-events-noneHQTdiv
+                        h3 class=font-bold text-2xl mb-6Инженерни Стандартиh3
+                        div class=space-y-6
+                            div class=flex gap-4
+                                div class=w-8 h-8 rounded-lg bg-hqorange flex items-center justify-center font-bold shrink-0 shadow-lg shadow-hqorange20 text-white1div
+                                div
+                                    h4 class=font-bold text-sm mb-1 uppercase tracking-widerМеден Електродh4
+                                    p class=text-blue-100 text-xs leading-relaxed opacity-80Осигурява по-добра топлопроводимост, предпазвайки двигателя от детонации при максимално натоварване.p
+                                div
+                            div
+                            div class=flex gap-4
+                                div class=w-8 h-8 rounded-lg bg-white10 flex items-center justify-center font-bold shrink-0 border border-white20 text-white2div
+                                div
+                                    h4 class=font-bold text-sm mb-1 uppercase tracking-widerResistor Потисканеh4
+                                    p class=text-blue-100 text-xs leading-relaxed opacity-80Вграден резистор за предотвратяване на електромагнитни смущения, които могат да повредят електронното запалване.p
+                                div
+                            div
+                        div
+                    div
+                    div id=spec-list class=bg-white p-8 rounded-3xl border border-slate-200 shadow-sm
+                    div
+                div
+            div
+        div
+
+    main
+
+    footer class=bg-hqdark text-slate-500 py-16 mt-auto border-t border-white5 no-print
+        div class=max-w-7xl mx-auto px-4
+            div class=flex flex-col mdflex-row justify-between items-center gap-12
+                div class=text-center mdtext-left
+                    p class=text-white font-black text-2xl tracking-tighter mb-1Agroland Bulgaria ADp
+                    p class=text-[10px] uppercase tracking-[0.4em] font-bold text-hqorangeHusqvarna Professional Partnerp
+                div
+                div class=grid grid-cols-2 mdgrid-cols-3 gap-x-12 gap-y-4 text-[10px] font-bold uppercase tracking-widest
+                    a href=# class=hovertext-hqorange transition-colorsСкладова наличностa
+                    a href=# class=hovertext-hqorange transition-colorsСервизна базаa
+                    a href=# class=hovertext-hqorange transition-colorsГаранционни условияa
+                    a href=# class=hovertext-hqorange transition-colorsПоръчка на частиa
+                    a href=# class=hovertext-hqorange transition-colorsAgroland.bga
+                    a href=# class=hovertext-hqorange transition-colorsПоддръжкаa
+                div
+                div class=text-center mdtext-right max-w-xs
+                    p class=text-[10px] leading-relaxed opacity-60Този портал е предназначен изключително за дилърската мрежа на Агроланд България АД. Информацията е конфиденциална и актуализирана спрямо техническите изисквания на Husqvarna Group.p
+                div
+            div
+        div
+    footer
+
+    script
+        const sparkData = [
+            { id HQT-1R, champion RCJ7Y, ngk BPMR7A, bosch WSR7F, brisk PR17YC, torch L7RTC, hex 19mm, heat 17, thread M14x1.25, len 9mm, machines Верижни триони 120 Mark II, 130, 135, 135 Mark II, 236, 3120XP, 325HE3X, 325HE4X, 338XPT, 345BT, 346XP, 353, 365, 372XP, 390XP, 435, 440, 445, 450, 455 Rancher, 460 Rancher, 565, 572XP, T425. },
+            { id HQT-2, champion RCJ6Y, ngk BPMR8A, bosch WSR5F, brisk PR15YC, torch L8RTC, hex 19mm, heat 15, thread M14x1.25, len 9mm, machines Тримери и храсторези 125B, 125BVX, 128C, 128R, 135R, 323RII, 336FR, 525BX, 525RX, 535RX, 535FBX. Верижни триони 395XP. },
+            { id HQT-3, champion -, ngk CMR6H, bosch USR7AC, brisk TR15C, torch -, hex 16mm, heat 15, thread M10x1.0, len 12.7mm, machines Професионални триони 545, 545 Mark II, 550XP, 550XP Mark II, 555, 560XP, 562XP, 585, 592XP, T435, T540XP II. },
+            { id HQT-4, champion RY4C, ngk CMR6A, bosch -, brisk SR15C, torch AC6RA, hex 16mm, heat 15, thread M10x1.0, len 9.5mm, machines Тримери и ножици 122C, 122HD, 129C, 129L, 129LK, 129R, 325L, 325R, 522HD, T525. },
+            { id HQT-5, champion RZ7C, ngk CMR7H, bosch USR4AC, brisk TR14C, torch CMR7H, hex 16mm, heat 14, thread M10x1.0, len 12.7mm, machines Храсторези и духалки 226HD, 233RJ, 350BT, 530BT, 533RS, 540XP Mark III, 543XP, 553RS. },
+            { id HQT-6, champion RJ19LM, ngk BR2LM, bosch WR11E0, brisk JR19, torch BR2LM, hex 21mm, heat 19, thread M14x1.25, len 9.5mm, machines Машини с двигатели Briggs & Stratton, Kawasaki и Walkbehind косачки. },
+            { id HQT-7, champion RN9YC, ngk BPR6ES, bosch WR7DC, brisk LR15YC, torch F6RTC, hex 21mm, heat 15, thread M14x1.25, len 19mm, machines Косачки и райдери LB144, LB246E, LB553SQe, LC140SP, LC151S, LC247S, LC347V, LC353V, R214T, R318X. },
+            { id HQT-8, champion -, ngk CMR5H, bosch -, brisk TR17C, torch -, hex 16mm, heat 17, thread M10x1.0, len 12.7mm, machines Търговски тримери, напр. 524LK. },
+            { id HQT-9, champion RC12YC, ngk BCPR5ES, bosch FR8DC, brisk DR17YC, torch K5RTC, hex 16mm, heat 17, thread M14x1.25, len 19mm, machines Трактори и райдери LB146, LC247SP, R112C, R214, R320AWD, TC138, TC238, TS138, TS242, TS348XD. },
+            { id HQT-10, champion RDJ8J, ngk BMR6F, bosch -, brisk UR17, torch N6RC, hex 16mm, heat 17, thread M14x1.25, len 7.8mm, machines Малки тримери, храсторези и олекотени верижни триони. },
+            { id HQT-11, champion -, ngk BPR4ES, bosch -, brisk LR19YC, torch -, hex 21mm, heat 19, thread M14x1.25, len 19mm, machines Професионални райдери R316TX, R316TX AWD, TC242TX. },
+            { id HQT-12, champion -, ngk BR2ES, bosch -, brisk LR14C, torch -, hex 21mm, heat 19, thread M14x1.25, len 19mm, machines Райдери серия TC TC220T, TS217T, TS220T. }
+        ];
+
+        let currentTab = 'tab-cross';
+        let heatChart = null;
+
+        function init() {
+            renderTable(sparkData);
+            renderCards(sparkData);
+            renderSpecs(sparkData);
+            initChart();
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = data.map(item = `
+                tr class=hoverbg-slate-50 transition-colors group
+                    td class=px-6 py-4 font-bold text-hqblue group-hovertext-hqorange transition-colors${item.id}td
+                    td class=px-6 py-4 text-slate-500 font-medium${item.champion}td
+                    td class=px-6 py-4 text-slate-500 font-medium${item.ngk}td
+                    td class=px-6 py-4 text-slate-500 font-medium${item.bosch}td
+                    td class=px-6 py-4 text-slate-500 font-medium${item.brisk}td
+                    td class=px-6 py-4 text-slate-500 font-medium${item.torch}td
+                    td class=px-6 py-4 text-right font-mono text-[11px] font-bold text-hqorange bg-slate-50 group-hoverbg-hqorange5 transition-colors border-l border-slate-100${item.hex}td
+                tr
+            `).join('');
+        }
+
+        function renderCards(data) {
+            const container = document.getElementById('machine-cards');
+            container.innerHTML = data.map(item = `
+                div class=bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hoverborder-hqblue hovershadow-2xl transition-all duration-500 group flex flex-col
+                    div class=flex justify-between items-center mb-6
+                        span class=text-2xl font-black text-hqblue group-hovertext-hqorange transition-colors tracking-tight${item.id}span
+                        span class=bg-blue-50 text-[10px] px-3 py-1.5 rounded-full font-black text-blue-500 border border-blue-100 uppercase tracking-widest shadow-smHEX ${item.hex}span
+                    div
+                    div class=space-y-4
+                        p class=text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mb-2 border-b border-slate-50 pb-2Приложение за моделиp
+                        p class=text-[13px] text-slate-600 leading-relaxed font-medium h-24 overflow-y-auto custom-scroll pr-2${item.machines}p
+                    div
+                div
+            `).join('');
+        }
+
+        function renderSpecs(data) {
+            const container = document.getElementById('spec-list');
+            container.innerHTML = `
+                h4 class=font-bold text-hqblue mb-6 border-b border-slate-100 pb-4 text-xs uppercase tracking-[0.3em]Геометрична Справкаh4
+                div class=grid grid-cols-1 smgrid-cols-2 gap-4
+                    ${data.slice(0, 8).map(item = `
+                        div class=flex justify-between items-center p-4 bg-slate-50 rounded-2xl border border-slate-100 hoverbg-white transition-all duration-300
+                            span class=font-bold text-hqblue text-sm${item.id}span
+                            span class=font-mono text-[10px] font-bold text-slate-400 bg-white px-2 py-1 rounded-lg border border-slate-200${item.thread} x ${item.len}span
+                        div
+                    `).join('')}
+                div
+            `;
+        }
+
+        function handleSearch() {
+            const val = document.getElementById('mainSearch').value.toLowerCase();
+            const filtered = sparkData.filter(d = 
+                d.id.toLowerCase().includes(val)  
+                d.ngk.toLowerCase().includes(val)  
+                d.champion.toLowerCase().includes(val)  
+                d.machines.toLowerCase().includes(val)
+            );
+            renderTable(filtered);
+            renderCards(filtered);
+        }
+
+        function switchTab(id) {
+            document.getElementById(currentTab).classList.add('hidden');
+            document.getElementById(`nav-${currentTab}`).classList.replace('tab-active', 'tab-inactive');
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(`nav-${id}`).classList.replace('tab-inactive', 'tab-active');
+            currentTab = id;
+            if(id === 'tab-specs') setTimeout(initChart, 50);
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('heat-range-chart').getContext('2d');
+            if(heatChart) heatChart.destroy();
+            heatChart = new Chart(ctx, {
+                type 'bar',
+                data {
+                    labels sparkData.map(d = d.id),
+                    datasets [{
+                        data sparkData.map(d = d.heat),
+                        backgroundColor '#1e3a8a',
+                        hoverBackgroundColor '#f97316',
+                        borderRadius 8,
+                        barThickness 16
+                    }]
+                },
+                options {
+                    responsive true,
+                    maintainAspectRatio false,
+                    plugins { legend { display false } },
+                    scales {
+                        y { min 10, max 20, grid { color '#f8fafc' }, ticks { font { size 10, weight '700' }, color '#94a3b8' } },
+                        x { grid { display false }, ticks { font { size 9, weight '800' }, color '#475569' } }
+                    }
+                }
+            });
+        }
+
+        window.onload = init;
+    script
+body
+html
